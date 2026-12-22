@@ -1,4 +1,4 @@
-const CACHE_NAME = 'noctis-study-v2';
+const CACHE_NAME = 'noctis-study-v3';
 const ASSETS = [
   './',
   './index.html',
