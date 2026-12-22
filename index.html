@@ -210,6 +210,42 @@
         <button id="btnSaveCourse" class="btn btn-primary btn-lg">Importar Curso</button>
       </div>
 
+<div class="panel-card glass-panel">
+        <div class="panel-header-row">
+          <div>
+            <h3>✨ Como criar cursos</h3>
+            <p class="muted">Transforme qualquer PDF, TXT, slide ou anotação em um curso completo em 4 passos.</p>
+          </div>
+        </div>
+
+        <ol class="tutorial-steps">
+          <li><strong>Separe seu material:</strong> pode ser um PDF, arquivo TXT, resumo, foto de caderno ou apenas um tema que você quer aprender do zero.</li>
+          <li><strong>Escolha o tamanho do curso:</strong> selecione abaixo quantos módulos você quer (cada módulo ensina um tópico e aplica 1 desafio prático).</li>
+          <li><strong>Gere com sua IA favorita:</strong> clique em <em>Copiar Prompt Coringa</em>, abra o Gemini, ChatGPT, Claude ou outra IA, anexe seus arquivos e cole o prompt.</li>
+          <li><strong>Importe aqui:</strong> copie o JSON gerado pela IA, cole no campo <em>Adicionar Curso (JSON)</em> acima e clique em <strong>Importar Curso</strong>.</li>
+        </ol>
+
+        <div class="prompt-config-row">
+          <div>
+            <strong>Número de módulos desejado</strong>
+            <p class="muted">O prompt se atualiza automaticamente.</p>
+          </div>
+          <div class="module-stepper">
+            <button id="btnModMinus" type="button" class="stepper-btn" aria-label="Diminuir módulos">−</button>
+            <input id="promptModuleCount" type="number" min="1" max="30" value="6" aria-label="Número de módulos" />
+            <button id="btnModPlus" type="button" class="stepper-btn" aria-label="Aumentar módulos">+</button>
+          </div>
+        </div>
+
+        <div class="prompt-box-wrap">
+          <div class="prompt-box-head">
+            <span class="action-badge">Prompt Coringa</span>
+            <button id="btnCopyWildcardPrompt" type="button" class="btn btn-primary btn-sm">📋 Copiar Prompt</button>
+          </div>
+          <pre id="wildcardPromptPreview" class="code-preview prompt-preview"></pre>
+        </div>
+      </div>
+
       <div class="panel-card glass-panel">
         <h3>Cursos Instalados</h3>
         <div id="managedCoursesList" class="managed-list"></div>
