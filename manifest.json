@@ -1,0 +1,20 @@
+{
+  "name": "Noctis Study — Estudos Gamificados",
+  "short_name": "Noctis Study",
+  "description": "PWA pessoal de estudos gamificados com Recuperação Ativa, Repetição Espaçada, Intercalação e Método Feynman.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#090812",
+  "theme_color": "#1a1230",
+  "lang": "pt-BR",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1a1230" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Noctis Study</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Fundo abstrato aquático / aurora dark violet -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="aurora aurora-1"></div>
+    <div class="aurora aurora-2"></div>
+    <div class="aurora aurora-3"></div>
+    <svg class="water-ripples" viewBox="0 0 1200 900" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <radialGradient id="dropGlow" cx="35%" cy="30%" r="70%">
+          <stop offset="0%" stop-color="#ddd6fe" stop-opacity="0.22" />
+          <stop offset="60%" stop-color="#7c3aed" stop-opacity="0.06" />
+          <stop offset="100%" stop-color="#090812" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+      <circle cx="160" cy="210" r="90" fill="url(#dropGlow)" />
+      <circle cx="980" cy="180" r="130" fill="url(#dropGlow)" />
+      <circle cx="880" cy="720" r="160" fill="url(#dropGlow)" />
+      <circle cx="240" cy="760" r="110" fill="url(#dropGlow)" />
+      <path d="M0,620 C260,560 440,680 720,620 C940,570 1080,640 1200,600 L1200,900 L0,900 Z" fill="rgba(124, 58, 237, 0.05)" />
+      <path d="M0,710 C320,660 520,760 820,700 C1020,660 1120,720 1200,695 L1200,900 L0,900 Z" fill="rgba(196, 181, 253, 0.035)" />
+    </svg>
+  </div>
+
+  <!-- HUD Superior Fixo -->
+  <header id="topHud" class="top-hud glass-panel">
+    <div class="hud-brand">
+      <img src="./icon.svg" alt="" class="hud-logo" />
+      <span class="hud-title">Noctis</span>
+    </div>
+    <div class="hud-stats">
+      <div class="hud-pill" title="Ofensiva diária">
+        <span class="hud-icon">🔥</span>
+        <span id="hudStreak">0</span>
+      </div>
+      <div class="hud-pill" title="XP Total">
+        <span class="hud-icon">✦</span>
+        <span id="hudXp">0</span>
+      </div>
+      <div class="hud-pill hud-level" title="Nível Atual">
+        <span>Nv.</span>
+        <strong id="hudLevel">1</strong>
+      </div>
+      <button id="hudLivesBtn" class="hud-pill hud-lives" title="Vidas">
+        <span class="hud-icon">♥</span>
+        <span id="hudLives">5</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Conteúdo Principal -->
+  <main id="mainContainer" class="main-container">
+    <!-- TELA 1: INÍCIO (TRILHA) -->
+    <section id="view-home" class="view active">
+      <div class="quick-actions-grid">
+        <button id="btnDailyReview" class="action-card review-card glass-panel">
+          <div class="action-card-top">
+            <span class="action-badge">Repetição Espaçada</span>
+            <span id="dueCountBadge" class="count-pill">0</span>
+          </div>
+          <h2>Revisão do Dia</h2>
+          <p id="dueSummaryText">Revise conceitos prontos para fixação hoje.</p>
+        </button>
+
+        <div class="action-card mix-card glass-panel">
+          <div class="action-card-top">
+            <span class="action-badge">Intercalação</span>
+            <div class="mix-count-control">
+              <label for="mixCountSelect">Qtd:</label>
+              <select id="mixCountSelect" aria-label="Quantidade de questões no Desafio Misto">
+                <option value="5">5</option>
+                <option value="8">8</option>
+                <option value="10" selected>10</option>
+                <option value="12">12</option>
+                <option value="15">15</option>
+              </select>
+            </div>
+          </div>
+          <h2>Desafio Misto</h2>
+          <p>Embaralha questões de todos os cursos e módulos importados.</p>
+          <button id="btnMixedChallenge" class="btn btn-primary btn-sm">Iniciar Desafio</button>
+        </div>
+      </div>
+
+      <div class="section-header">
+        <h3>Meus Cursos</h3>
+        <button class="btn-link" data-nav="courses">+ Adicionar</button>
+      </div>
+
+      <div id="courseSelector" class="course-chips" role="tablist"></div>
+
+      <div id="activeCourseBanner" class="course-banner glass-panel"></div>
+
+      <div id="moduleTrail" class="module-trail"></div>
+    </section>
+
+    <!-- TELA 2: ESTUDO (FOCO TOTAL) -->
+    <section id="view-study" class="view">
+      <div class="study-header glass-panel">
+        <button id="btnExitStudy" class="icon-btn" aria-label="Sair da lição">✕</button>
+        <div class="progress-track">
+          <div id="studyProgressBar" class="progress-fill" style="width: 0%"></div>
+        </div>
+        <div class="study-meta-right">
+          <span id="studyLivesDisplay" class="mini-pill">♥ 5</span>
+        </div>
+      </div>
+
+      <div class="study-stage">
+        <div class="study-tags">
+          <span id="studyCourseBadge" class="tag-pill tag-course hidden"></span>
+          <span id="studyTypeBadge" class="tag-pill tag-type"></span>
+          <span id="studyRetryBadge" class="tag-pill tag-retry hidden">Revisando erro</span>
+        </div>
+
+        <article id="questionCard" class="question-card glass-panel">
+          <h2 id="questionPrompt" class="question-prompt"></h2>
+          <div id="questionBody" class="question-body"></div>
+        </article>
+
+        <div id="studyActions" class="study-actions">
+          <button id="btnCheckAnswer" class="btn btn-primary btn-lg" disabled>Verificar</button>
+        </div>
+      </div>
+
+      <!-- Painel de Feedback Instantâneo -->
+      <div id="feedbackDrawer" class="feedback-drawer glass-panel hidden" aria-live="polite">
+        <div class="feedback-header">
+          <span id="feedbackIcon" class="feedback-icon"></span>
+          <strong id="feedbackTitle"></strong>
+        </div>
+        <p id="feedbackCorrectAnswer" class="feedback-correct hidden"></p>
+        <p id="feedbackExplanation" class="feedback-explanation"></p>
+        <div id="feedbackMemoryTip" class="memory-tip hidden">
+          <span class="memory-tip-label">💡 Dica de Memória</span>
+          <p id="feedbackMemoryTipText"></p>
+        </div>
+        <div class="feedback-buttons">
+          <button id="btnMarkAsRight" class="btn btn-ghost hidden">Marcar como certa</button>
+          <button id="btnNextQuestion" class="btn btn-primary btn-lg">Continuar</button>
+        </div>
+      </div>
+
+      <!-- Tela de Resumo da Lição -->
+      <div id="lessonSummary" class="lesson-summary glass-panel hidden">
+        <div class="summary-orb">✦</div>
+        <h2 id="summaryTitle">Lição Concluída!</h2>
+        <p id="summarySubtitle" class="summary-subtitle"></p>
+        <div class="summary-metrics">
+          <div class="metric-box">
+            <span class="metric-label">XP Ganho</span>
+            <strong id="summaryXp">+0</strong>
+          </div>
+          <div class="metric-box">
+            <span class="metric-label">Precisão</span>
+            <strong id="summaryAccuracy">100%</strong>
+          </div>
+          <div class="metric-box">
+            <span class="metric-label">Ofensiva</span>
+            <strong id="summaryStreak">1 dia</strong>
+          </div>
+        </div>
+        <button id="btnFinishSummary" class="btn btn-primary btn-lg">Voltar à Trilha</button>
+      </div>
+    </section>
+
+    <!-- TELA 3: CURSOS & CONFIGURAÇÕES -->
+    <section id="view-courses" class="view">
+      <div class="panel-card glass-panel">
+        <div class="panel-header-row">
+          <div>
+            <h2 id="editorHeading">Adicionar Curso (JSON)</h2>
+            <p class="muted">Cole o conteúdo JSON ou envie um arquivo <code>.json</code>.</p>
+          </div>
+          <button id="btnShowJsonModel" class="btn btn-ghost btn-sm">Ver modelo de JSON</button>
+        </div>
+
+        <div class="upload-row">
+          <label class="btn btn-secondary btn-sm file-label">
+            📂 Carregar arquivo .json
+            <input id="courseFileInput" type="file" accept=".json,application/json" hidden />
+          </label>
+          <button id="btnCancelEdit" class="btn btn-ghost btn-sm hidden">Cancelar edição</button>
+        </div>
+
+        <textarea
+          id="courseJsonInput"
+          class="code-textarea"
+          rows="9"
+          placeholder='Cole aqui o JSON do curso (com "titulo", "categoria", "descricao" e "modulos")...'
+        ></textarea>
+
+        <div id="importMessage" class="status-msg hidden"></div>
+
+        <button id="btnSaveCourse" class="btn btn-primary btn-lg">Importar Curso</button>
+      </div>
+
+      <div class="panel-card glass-panel">
+        <h3>Cursos Instalados</h3>
+        <div id="managedCoursesList" class="managed-list"></div>
+      </div>
+
+      <div class="panel-card glass-panel">
+        <h3>Configurações & Backup</h3>
+
+        <div class="setting-row">
+          <div>
+            <strong>Efeitos Sonoros</strong>
+            <p class="muted">Feedback sonoro suave ao acertar, errar ou concluir.</p>
+          </div>
+          <label class="switch">
+            <input id="toggleSound" type="checkbox" checked />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <strong>Limite de Vidas (5 ♥)</strong>
+            <p class="muted">Desative para praticar com vidas infinitas.</p>
+          </div>
+          <label class="switch">
+            <input id="toggleLives" type="checkbox" checked />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="backup-actions">
+          <button id="btnExportBackup" class="btn btn-secondary">⬇ Exportar Backup (.json)</button>
+          <label class="btn btn-secondary file-label">
+            ⬆ Importar Backup (.json)
+            <input id="backupFileInput" type="file" accept=".json,application/json" hidden />
+          </label>
+        </div>
+        <div id="backupMessage" class="status-msg hidden"></div>
+      </div>
+    </section>
+
+    <!-- TELA 4: PROGRESSO / ESTATÍSTICAS -->
+    <section id="view-stats" class="view">
+      <div class="stats-grid">
+        <div class="stat-card glass-panel">
+          <span class="stat-label">Dominadas (Nv. ≥ 3)</span>
+          <strong id="statMastered" class="stat-value">0</strong>
+        </div>
+        <div class="stat-card glass-panel">
+          <span class="stat-label">Ofensiva Atual</span>
+          <strong id="statStreak" class="stat-value">0 dias</strong>
+        </div>
+        <div class="stat-card glass-panel">
+          <span class="stat-label">XP Total</span>
+          <strong id="statTotalXp" class="stat-value">0</strong>
+        </div>
+        <div class="stat-card glass-panel">
+          <span class="stat-label">Revisões Feitas</span>
+          <strong id="statReviews" class="stat-value">0</strong>
+        </div>
+      </div>
+
+      <div class="panel-card glass-panel">
+        <div class="panel-header-row">
+          <h3>Calendário de Estudos</h3>
+          <span class="muted">Últimos 28 dias</span>
+        </div>
+        <div id="studyCalendar" class="calendar-grid"></div>
+      </div>
+
+      <div class="panel-card glass-panel">
+        <h3>XP por Matéria</h3>
+        <div id="xpBySubjectList" class="subject-xp-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Navegação Inferior -->
+  <nav id="bottomNav" class="bottom-nav glass-panel" aria-label="Navegação principal">
+    <button class="nav-item active" data-nav="home">
+      <span class="nav-icon">◈</span>
+      <span>Trilha</span>
+    </button>
+    <button class="nav-item" data-nav="courses">
+      <span class="nav-icon">＋</span>
+      <span>Cursos</span>
+    </button>
+    <button class="nav-item" data-nav="stats">
+      <span class="nav-icon">◔</span>
+      <span>Progresso</span>
+    </button>
+  </nav>
+
+  <!-- Modal: Modelo de JSON -->
+  <div id="jsonModelModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box glass-panel">
+      <div class="panel-header-row">
+        <h3 id="modalTitle">Modelo de JSON do Curso</h3>
+        <button id="btnCloseModal" class="icon-btn" aria-label="Fechar">✕</button>
+      </div>
+      <p class="muted">Tipos suportados: <code>multipla_escolha</code>, <code>lacuna</code>, <code>resposta_curta</code> e <code>feynman</code>.</p>
+      <pre id="jsonModelPreview" class="code-preview"></pre>
+      <div class="modal-actions">
+        <button id="btnCopyJsonModel" class="btn btn-secondary">Copiar Modelo</button>
+        <button id="btnUseJsonModel" class="btn btn-primary">Colar no Editor</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Sem Vidas -->
+  <div id="noLivesModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-box glass-panel center-text">
+      <div class="summary-orb danger-orb">♥</div>
+      <h3>Suas vidas acabaram</h3>
+      <p class="muted">Você pode recarregar suas vidas agora para continuar praticando ou desativar o limite nas configurações.</p>
+      <div class="modal-actions">
+        <button id="btnLeaveNoLives" class="btn btn-ghost">Voltar à Trilha</button>
+        <button id="btnRefillLives" class="btn btn-primary">Recarregar ♥ e Continuar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
