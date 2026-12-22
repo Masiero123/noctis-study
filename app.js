@@ -1477,6 +1477,112 @@
     });
   }
 
+function buildWildcardPrompt(moduleCount) {
+    return `Atue como um especialista em design instrucional e neurociência da aprendizagem.
+Analise os arquivos que estou anexando (PDF, TXT, slides, anotações) — ou o tema que vou informar abaixo — e crie um curso completo do zero em formato JSON pronto para importar no meu app de estudos.
+
+REGRAS OBRIGATÓRIAS:
+1. Divida o conteúdo em EXATAMENTE ${moduleCount} módulos progressivos (do básico ao avançado, ensinando de forma clara para iniciantes).
+2. Cada módulo deve começar com o campo "aula" contendo de 1 a 3 cards curtos que ensinam o tópico com linguagem simples, um exemplo prático do dia a dia e uma dica curta para memorizar fácil.
+3. Cada módulo deve conter EXATAMENTE 1 questão no campo "questoes" para praticar o que acabou de ser ensinado naquele módulo.
+4. Varie os tipos de questão ao longo dos módulos usando:
+   - "multipla_escolha" (4 opções claras em "opcoes" e resposta exata em "resposta_correta")
+   - "lacuna" (use ___ no enunciado e uma palavra/termo curto em "resposta_correta")
+   - "resposta_curta" (resposta direta de 1 a 3 palavras em "resposta_correta")
+   - "feynman" (use obrigatoriamente no último módulo como Fase Chefão — e, se o curso tiver 6 ou mais módulos, também no meio do curso — pedindo para explicar com as próprias palavras e preenchendo "pontos_chave" com 3 a 4 itens essenciais).
+5. Retorne APENAS o código JSON puro e válido, sem texto antes ou depois e sem comentários.
+
+ESTRUTURA EXATA DO JSON:
+{
+  "titulo": "Nome do Curso",
+  "categoria": "Categoria",
+  "descricao": "Resumo curto do que o aluno vai aprender.",
+  "modulos": [
+    {
+      "titulo": "Módulo 1: Título do Tópico",
+      "aula": [
+        {
+          "titulo": "Título curto do conceito",
+          "texto": "Explicação clara e direta do zero.",
+          "exemplo": "Analogia ou exemplo prático fácil de visualizar.",
+          "dica": "Frase curta ou mnemônico para fixar."
+        }
+      ],
+      "questoes": [
+        {
+          "id": "mod1-q1",
+          "tipo": "multipla_escolha",
+          "enunciado": "Pergunta clara sobre o módulo.",
+          "opcoes": ["Opção A", "Opção B", "Opção C", "Opção D"],
+          "resposta_correta": "Opção A",
+          "dica_memoria": "Associação visual ou mnemônico exibido se o aluno errar.",
+          "explicacao": "Justificativa curta exibida após responder.",
+          "pontos_chave": []
+        }
+      ]
+    }
+  ]
+}
+
+[Opcional: se não anexou arquivo, escreva o tema desejado aqui]`;
+  }
+
+  function initPromptGenerator() {
+    const input = $('promptModuleCount');
+    const preview = $('wildcardPromptPreview');
+    const btnMinus = $('btnModMinus');
+    const btnPlus = $('btnModPlus');
+    const btnCopy = $('btnCopyWildcardPrompt');
+    if (!input || !preview) return;
+
+    const updatePreview = () => {
+      let val = parseInt(input.value, 10);
+      if (Number.isNaN(val) || val < 1) val = 1;
+      if (val > 30) val = 30;
+      input.value = val;
+      preview.textContent = buildWildcardPrompt(val);
+    };
+
+    btnMinus.addEventListener('click', () => {
+      input.value = Math.max(1, (parseInt(input.value, 10) || 6) - 1);
+      updatePreview();
+    });
+
+    btnPlus.addEventListener('click', () => {
+      input.value = Math.min(30, (parseInt(input.value, 10) || 6) + 1);
+      updatePreview();
+    });
+
+    input.addEventListener('change', updatePreview);
+    input.addEventListener('input', () => {
+      const val = parseInt(input.value, 10);
+      if (!Number.isNaN(val) && val >= 1 && val <= 30) {
+        preview.textContent = buildWildcardPrompt(val);
+      }
+    });
+
+    btnCopy.addEventListener('click', async () => {
+      const text = preview.textContent;
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch (_) {
+        const temp = document.createElement('textarea');
+        temp.value = text;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+      }
+      btnCopy.textContent = '✓ Prompt Copiado!';
+      setTimeout(() => {
+        btnCopy.textContent = '📋 Copiar Prompt';
+      }, 2000);
+    });
+
+    updatePreview();
+  }
+
   bindEvents();
+  initPromptGenerator();
   renderHome();
 })();
