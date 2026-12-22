@@ -226,13 +226,13 @@
     return `${y}-${m}-${day}`;
   }
 
-  function escapeHtml(str) {
+ function escapeHtml(str) {
     return String(str ?? '')
-      .replace(/&/g, '&')
-      .replace(/</g, '<')
-      .replace(/>/g, '>')
-      .replace(/"/g, '"')
-      .replace(/'/g, ''');
+      .replace(/&/g, '&' + 'amp;')
+      .replace(/</g, '&' + 'lt;')
+      .replace(/>/g, '&' + 'gt;')
+      .replace(/"/g, '&' + 'quot;')
+      .replace(/'/g, '&' + '#39;');
   }
 
   function normalizeText(str) {
