@@ -2,60 +2,67 @@
   'use strict';
 
   const STORAGE_KEY = 'noctis_study_state_v1';
-  const SRS_INTERVALS = [1, 3, 7, 14, 30]; // dias por nível (nível 0 = 1d, 1 = 1d, 2 = 3d, 3 = 7d, 4 = 14d, 5+ = 30d)
+  const SRS_INTERVALS = [1, 3, 7, 14, 30];
   const MAX_LIVES = 5;
 
-  // Modelo de JSON exibido na tela de importação
+  // Modelo de JSON atualizado: aula curta + 1 pergunta por módulo
   const JSON_TEMPLATE = {
-    titulo: 'Fundamentos de Astronomia',
+    titulo: 'Astronomia do Zero',
     categoria: 'Ciências',
-    descricao: 'Conceitos essenciais sobre o Sistema Solar, estrelas e gravidade.',
+    descricao: 'Aprenda do básico com explicações simples, analogias e 1 desafio prático por módulo.',
     modulos: [
       {
-        titulo: 'Módulo 1: Sistema Solar',
+        titulo: 'Módulo 1: O que mantém os planetas no lugar?',
+        aula: [
+          {
+            titulo: 'A força invisível do espaço',
+            texto: 'Todo objeto que tem massa puxa outros objetos para perto de si. Quanto maior o objeto, mais forte é esse puxão — isso se chama gravidade.',
+            exemplo: 'Pense no Sol como uma bola de boliche no meio de um colchão esticado: ele cria uma curva que faz bolinhas menores (os planetas) girarem em volta dele sem escapar.',
+            dica: 'Massa maior = puxão maior. O Sol tem 99,8% da massa do Sistema Solar, por isso comanda as órbitas.'
+          },
+          {
+            titulo: 'Por que a Terra não cai dentro do Sol?',
+            texto: 'Porque a Terra está se movendo muito rápido para o lado. A combinação entre a velocidade lateral e o puxão da gravidade cria uma órbita circular estável.',
+            exemplo: 'É como girar uma pedra presa em um barbante: a mão puxa para o centro (gravidade), mas a velocidade mantém a pedra girando em volta.',
+            dica: 'Órbita = gravidade puxando para dentro + velocidade empurrando para o lado.'
+          }
+        ],
         questoes: [
           {
-            id: 'astro-1',
-            tipo: 'multipla_escolha',
-            enunciado: 'Qual planeta do Sistema Solar possui o maior número de anéis visíveis e menor densidade que a água?',
-            opcoes: ['Júpiter', 'Saturno', 'Urano', 'Netuno'],
-            resposta_correta: 'Saturno',
-            dica_memoria: 'Lembre-se de Saturno como uma boia com anéis flutuando em uma piscina gigante.',
-            explicacao: 'Saturno é composto majoritariamente por hidrogênio e hélio, resultando em densidade média menor que a da água.',
-            pontos_chave: []
-          },
-          {
-            id: 'astro-2',
+            id: 'astro-m1-q1',
             tipo: 'lacuna',
-            enunciado: 'A força que mantém os planetas em órbita ao redor do Sol é a ___.',
+            enunciado: 'A força invisível que puxa os planetas e os mantém em órbita ao redor do Sol é a ___.',
             opcoes: [],
             resposta_correta: 'gravidade',
-            dica_memoria: 'Maçã de Newton caindo = mesma força que prende a Lua e os planetas.',
-            explicacao: 'A gravidade atrai massas entre si, equilibrando a inércia orbital dos planetas.',
+            dica_memoria: 'Lembre da bola de boliche no colchão puxando as bolinhas menores.',
+            explicacao: 'A gravidade é a força de atração entre massas que, somada à velocidade lateral dos planetas, mantém as órbitas estáveis.',
             pontos_chave: []
-          },
+          }
+        ]
+      },
+      {
+        titulo: 'Módulo 2: Fase Chefão — Por que existem estações?',
+        aula: [
           {
-            id: 'astro-3',
-            tipo: 'resposta_curta',
-            enunciado: 'Qual é o nome da galáxia onde o Sistema Solar está localizado?',
-            opcoes: [],
-            resposta_correta: 'Via Láctea',
-            dica_memoria: 'Láctea vem de leite — os antigos viam uma faixa esbranquiçada no céu noturno.',
-            explicacao: 'O Sistema Solar orbita um dos braços espirais da galáxia Via Láctea.',
-            pontos_chave: []
-          },
+            titulo: 'O mito da distância do Sol',
+            texto: 'Muita gente acha que o verão acontece porque a Terra chega mais perto do Sol, mas não é isso. O verdadeiro motivo é que a Terra gira inclinada em 23,5 graus.',
+            exemplo: 'Aponte uma lanterna reta para o chão: a luz fica concentrada e forte (verão). Agora incline a lanterna: a mesma luz se espalha e fica mais fraca (inverno).',
+            dica: 'Estações = eixo inclinado (23,5°), nunca distância do Sol.'
+          }
+        ],
+        questoes: [
           {
-            id: 'astro-4',
+            id: 'astro-m2-q1',
             tipo: 'feynman',
-            enunciado: 'Explique com suas próprias palavras por que temos estações do ano na Terra.',
+            enunciado: 'Explique com suas próprias palavras, em 2 ou 3 frases, por que temos verão e inverno na Terra.',
             opcoes: [],
             resposta_correta: '',
-            dica_memoria: 'Não é distância do Sol, é o eixo inclinado em 23,5°.',
-            explicacao: 'As estações ocorrem por causa da inclinação do eixo da Terra (23,5°) durante sua translação ao redor do Sol, alterando o ângulo de incidência da luz solar nos hemisférios.',
+            dica_memoria: 'Use a imagem da lanterna reta (luz forte) vs. inclinada (luz espalhada).',
+            explicacao: 'As estações acontecem porque o eixo da Terra é inclinado em 23,5° enquanto ela dá a volta no Sol. Isso faz cada hemisfério receber luz solar mais direta em uma época do ano (verão) e mais inclinada em outra (inverno).',
             pontos_chave: [
-              'Inclinação do eixo terrestre (~23,5 graus)',
-              'Movimento de translação ao redor do Sol',
-              'Variação na incidência direta de luz solar em cada hemisfério'
+              'O eixo da Terra é inclinado (~23,5 graus)',
+              'A Terra gira ao redor do Sol (translação)',
+              'A inclinação muda o quanto a luz solar bate direta ou espalhada em cada hemisfério'
             ]
           }
         ]
@@ -63,103 +70,135 @@
     ]
   };
 
-  // Cursos de exemplo pré-carregados (permitem testar Trilha, Feynman e Desafio Misto imediatamente)
+  // Cursos de exemplo do ZERO: ensinam passo a passo e aplicam 1 pergunta por módulo
   const SAMPLE_COURSES = [
     {
       id: 'course-neuro-estudo',
-      titulo: 'Ciência da Aprendizagem',
+      titulo: 'Aprender a Aprender (do Zero)',
       categoria: 'Produtividade',
-      descricao: 'Domine os mecanismos científicos da memória de longo prazo e técnicas de estudo eficazes.',
+      descricao: 'Entenda do básico como sua memória funciona e domine os 4 métodos usados neste app, com 1 desafio por módulo.',
       modulos: [
         {
-          titulo: 'Módulo 1: Memória & Recuperação Ativa',
+          titulo: 'Módulo 1: Por que esquecemos tão rápido?',
+          aula: [
+            {
+              titulo: 'Seu cérebro não é um HD — ele é um filtro',
+              texto: 'Você esquece o que estudou ontem não por falta de capacidade, mas porque o cérebro apaga tudo o que parece inútil para economizar energia. Esse declínio rápido foi medido pela ciência e se chama Curva do Esquecimento.',
+              exemplo: 'Se você lê uma página hoje e nunca mais pensa nela, em 2 ou 3 dias seu cérebro joga fora mais de 70% dos detalhes.',
+              dica: 'Esquecer é o modo padrão do cérebro. Para guardar algo, você precisa mostrar que aquela informação importa.'
+            },
+            {
+              titulo: 'Como avisar o cérebro que algo é importante',
+              texto: 'Toda vez que você revisa um assunto pouco antes de esquecê-lo, o cérebro entende: "Opa, eu uso isso com frequência!" e reforça a memória.',
+              exemplo: 'É como abrir uma trilha no mato: passar 1 vez mal deixa marca, mas passar de tempos em tempos transforma a trilha em estrada.',
+              dica: 'Curva do Esquecimento = queda rápida da memória quando não há revisão.'
+            }
+          ],
           questoes: [
             {
-              id: 'neuro-1',
-              tipo: 'multipla_escolha',
-              enunciado: 'Qual prática gera maior retenção de longo prazo segundo a neurociência cognitiva?',
-              opcoes: [
-                'Reler o texto grifado várias vezes',
-                'Tentar lembrar a resposta sem consultar o material',
-                'Copiar o resumo palavra por palavra',
-                'Estudar tudo em uma única maratona de 6 horas'
-              ],
-              resposta_correta: 'Tentar lembrar a resposta sem consultar o material',
-              dica_memoria: 'Músculo cresce com esforço: forçar o cérebro a puxar a informação fortalece a sinapse.',
-              explicacao: 'A Recuperação Ativa (efeito de testagem) reconsolida os caminhos neurais muito melhor que a releitura passiva.',
-              pontos_chave: []
-            },
-            {
-              id: 'neuro-2',
+              id: 'neuro-m1-q1',
               tipo: 'lacuna',
-              enunciado: 'A tendência natural do cérebro de perder informações rapidamente sem revisão é chamada de curva do ___.',
+              enunciado: 'A tendência natural do cérebro de apagar informações rapidamente quando não revisamos é chamada de curva do ___.',
               opcoes: [],
               resposta_correta: 'esquecimento',
-              dica_memoria: 'Descrita por Hermann Ebbinghaus: sem revisão, o gráfico despenca.',
-              explicacao: 'A Curva do Esquecimento mostra que perdemos grande parte de um conteúdo novo nas primeiras 24 a 72 horas sem revisões espaçadas.',
+              dica_memoria: 'Pense no gráfico descendo rápido quando você não volta na trilha.',
+              explicacao: 'A Curva do Esquecimento descreve como perdemos informações novas nas primeiras horas e dias se não fizermos revisões.',
               pontos_chave: []
-            },
-            {
-              id: 'neuro-3',
-              tipo: 'resposta_curta',
-              enunciado: 'Qual é o nome do fenômeno em que misturar matérias diferentes em uma sessão melhora a capacidade de distinguir conceitos?',
-              opcoes: [],
-              resposta_correta: 'intercalacao',
-              dica_memoria: 'Pense em intercalar cartas de baralhos diferentes (Interleaving).',
-              explicacao: 'O estudo intercalado (interleaving) obriga o cérebro a identificar qual estratégia aplicar em cada problema.',
-              pontos_chave: []
-            },
-            {
-              id: 'neuro-4',
-              tipo: 'feynman',
-              enunciado: 'Fase Chefão: Explique em 2 ou 3 frases como a Repetição Espaçada vence a Curva do Esquecimento.',
-              opcoes: [],
-              resposta_correta: '',
-              dica_memoria: 'Revise bem perto da hora de esquecer e aumente o intervalo cada vez mais.',
-              explicacao: 'A Repetição Espaçada agenda revisões pouco antes de o conteúdo ser esquecido. Cada recuperação bem-sucedida torna o traço de memória mais estável, permitindo intervalos cada vez maiores (1, 3, 7, 14, 30 dias).',
-              pontos_chave: [
-                'Revisar no momento próximo ao esquecimento',
-                'Aumentar progressivamente o intervalo entre revisões',
-                'Fortalecer a consolidação da memória de longo prazo'
-              ]
             }
           ]
         },
         {
-          titulo: 'Módulo 2: Consolidação & Sono',
+          titulo: 'Módulo 2: O segredo da Recuperação Ativa',
+          aula: [
+            {
+              titulo: 'Reler engana o cérebro',
+              texto: 'Quando você apenas relê um resumo grifado, a frase parece familiar e você sente que aprendeu. Os cientistas chamam isso de "ilusão de competência". Na hora da prova ou da prática, dá branco.',
+              exemplo: 'É como assistir vídeos de alguém andando de bicicleta: parece fácil olhando, mas você só aprende quando sobe e pedala.',
+              dica: 'Reconhecer uma frase lendo NÃO é o mesmo que conseguir lembrar dela sozinho.'
+            },
+            {
+              titulo: 'Puxar da memória fortalece o aprendizado',
+              texto: 'A Recuperação Ativa consiste em fechar o material e tentar lembrar a resposta usando apenas a cabeça — exatamente o que acontece quando você responde a uma pergunta sem cola.',
+              exemplo: 'Mesmo quando você erra e depois vê a resposta certa, o esforço de tentar lembrar cria uma conexão muito mais forte do que reler 5 vezes.',
+              dica: 'Esforço para lembrar = musculação para a memória.'
+            }
+          ],
           questoes: [
             {
-              id: 'neuro-5',
+              id: 'neuro-m2-q1',
               tipo: 'multipla_escolha',
-              enunciado: 'Qual região cerebral atua como uma "estação temporária" essencial para transferir novas memórias para o neocórtex durante o sono?',
-              opcoes: ['Cerebelo', 'Hipocampo', 'Bulbo', 'Tálamo'],
-              resposta_correta: 'Hipocampo',
-              dica_memoria: 'Hipocampo tem formato de cavalo-marinho que "carrega" memórias novas.',
-              explicacao: 'O hipocampo reativa padrões neurais aprendidos durante o dia, consolidando-os no córtex durante o sono profundo.',
+              enunciado: 'Qual atitude realmente fortalece a memória de longo prazo segundo a Recuperação Ativa?',
+              opcoes: [
+                'Reler o texto grifado várias vezes seguidas',
+                'Fechar o resumo e tentar lembrar a resposta sozinho',
+                'Copiar o texto inteiro mudando a cor da caneta',
+                'Ler o conteúdo apenas uma vez na véspera'
+              ],
+              resposta_correta: 'Fechar o resumo e tentar lembrar a resposta sozinho',
+              dica_memoria: 'Lembre da bicicleta: você aprende pedalando (puxando da memória), não só olhando.',
+              explicacao: 'Tentar recuperar a informação sem consultar o material força o cérebro a reconstruir o caminho neural, gerando retenção real.',
               pontos_chave: []
+            }
+          ]
+        },
+        {
+          titulo: 'Módulo 3: Estudo Intercalado (Misturar para fixar)',
+          aula: [
+            {
+              titulo: 'Por que estudar um único bloco por horas cansa?',
+              texto: 'Quando você faz 20 exercícios idênticos seguidos, entra no piloto automático. Você acerta por repetição mecânica, sem precisar pensar qual técnica usar.',
+              exemplo: 'Se um jogador de tênis só treina saque por 2 horas, ele acerta no treino — mas no jogo real, onde as jogadas vêm misturadas, ele trava.',
+              dica: 'Treinar no piloto automático cria conforto agora, mas dificulta o uso real depois.'
             },
             {
-              id: 'neuro-6',
-              tipo: 'lacuna',
-              enunciado: 'Alternar entre o modo focado e o modo ___ ajuda o cérebro a criar conexões criativas sobre problemas difíceis.',
+              titulo: 'Como funciona o Estudo Intercalado',
+              texto: 'Intercalar significa misturar tópicos ou matérias diferentes na mesma sessão — exatamente como o modo "Desafio Misto" deste app faz. Isso treina o cérebro a identificar qual conceito aplicar em cada situação.',
+              exemplo: 'Em vez de 30 minutos só de Matemática, alternar perguntas de Matemática, História e Inglês mantém o cérebro alerta e melhora a distinção entre conceitos.',
+              dica: 'Intercalação = embaralhar matérias diferentes para sair do piloto automático.'
+            }
+          ],
+          questoes: [
+            {
+              id: 'neuro-m3-q1',
+              tipo: 'resposta_curta',
+              enunciado: 'Qual é o nome da técnica de misturar matérias ou tipos de problemas diferentes na mesma sessão de estudo?',
               opcoes: [],
-              resposta_correta: 'difuso',
-              dica_memoria: 'Foco = lanterna estreita; Difuso = luz espalhada quando você caminha ou descansa.',
-              explicacao: 'No modo difuso, redes neurais amplas trabalham em segundo plano conectando ideias distantes.',
+              resposta_correta: 'intercalacao',
+              dica_memoria: 'Pense em intercalar cartas de baralhos diferentes (ou Estudo Intercalado).',
+              explicacao: 'A intercalação (interleaving) obriga o cérebro a escolher a estratégia certa a cada nova questão, evitando o piloto automático.',
               pontos_chave: []
+            }
+          ]
+        },
+        {
+          titulo: 'Módulo 4: Fase Chefão — Método Feynman',
+          aula: [
+            {
+              titulo: 'Se você não consegue explicar simples, ainda não dominou',
+              texto: 'O físico Richard Feynman percebeu que o melhor teste para saber se você entendeu um assunto é tentar explicá-lo em 2 ou 3 frases simples, como se estivesse ensinando a um amigo iniciante.',
+              exemplo: 'Sempre que você trava ou precisa usar palavras complicadas demais para explicar algo, acabou de descobrir exatamente onde está a lacuna no seu entendimento.',
+              dica: 'Ensinar simples = prova definitiva de domínio.'
             },
             {
-              id: 'neuro-7',
+              titulo: 'Juntando com a Repetição Espaçada',
+              texto: 'Neste app, depois que você aprende e acerta, o sistema agenda sua próxima revisão em intervalos crescentes: 1 dia, 3 dias, 7 dias, 14 dias e 30 dias. Assim você revisa pouco e lembra para sempre.',
+              exemplo: 'Em vez de estudar 3 horas num único dia, 5 minutos espaçados ao longo do mês fixam o conteúdo sem cansaço.',
+              dica: 'Revise perto de esquecer → o intervalo aumenta → a memória vira permanente.'
+            }
+          ],
+          questoes: [
+            {
+              id: 'neuro-m4-q1',
               tipo: 'feynman',
-              enunciado: 'Fase Chefão: Explique por que dormir bem após estudar é parte ativa do aprendizado e não tempo perdido.',
+              enunciado: 'Fase Chefão: Explique com suas próprias palavras, em 2 ou 3 frases, como a Repetição Espaçada vence a Curva do Esquecimento.',
               opcoes: [],
               resposta_correta: '',
-              dica_memoria: 'O sono salva o arquivo da RAM (hipocampo) para o HD (neocórtex).',
-              explicacao: 'Durante o sono, o cérebro limpa metabólitos acumulados e reativa as sinapses usadas no estudo, transferindo memórias frágeis do hipocampo para redes estáveis no córtex.',
+              dica_memoria: 'Pense na trilha no mato: voltar pouco antes de fechar e aumentar o tempo entre as visitas.',
+              explicacao: 'A Repetição Espaçada programa revisões logo antes de o cérebro esquecer o conteúdo. Cada vez que você lembra com sucesso, a memória fica mais forte e o intervalo até a próxima revisão aumenta (1, 3, 7, 14 e 30 dias).',
               pontos_chave: [
-                'Consolidação neural de memórias recentes',
-                'Transferência do hipocampo para o neocórtex',
-                'Restauração da atenção e capacidade cognitiva'
+                'Revisar no momento próximo ao esquecimento',
+                'Aumentar progressivamente o intervalo entre as revisões',
+                'Transformar memórias frágeis em memória de longo prazo'
               ]
             }
           ]
@@ -168,45 +207,79 @@
     },
     {
       id: 'course-web-moderna',
-      titulo: 'Fundamentos da Web & PWA',
+      titulo: 'Como um App Web (PWA) Funciona',
       categoria: 'Tecnologia',
-      descricao: 'Conceitos práticos sobre navegadores, armazenamento offline e aplicações web instaláveis.',
+      descricao: 'Entenda do zero como este próprio aplicativo funciona no seu celular sem precisar de loja ou internet.',
       modulos: [
         {
-          titulo: 'Módulo 1: Arquitetura Offline',
+          titulo: 'Módulo 1: A identidade do app (manifest.json)',
+          aula: [
+            {
+              titulo: 'O crachá do seu aplicativo',
+              texto: 'Um site comum abre com barra de endereços e abas do navegador. Para o Android entender que um site pode virar um aplicativo instalado, ele lê um arquivo chamado manifest.json.',
+              exemplo: 'Dentro do manifest.json ficam o nome do app, o ícone da tela inicial, a cor do topo e o modo "standalone", que esconde a barra do navegador.',
+              dica: 'Manifest = identidade visual e comportamento de app nativo.'
+            }
+          ],
           questoes: [
             {
-              id: 'web-1',
+              id: 'web-m1-q1',
               tipo: 'multipla_escolha',
-              enunciado: 'Qual arquivo permite interceptar requisições de rede e servir arquivos em cache quando o usuário está offline?',
-              opcoes: ['manifest.json', 'service-worker.js', 'robots.txt', 'package.json'],
-              resposta_correta: 'service-worker.js',
-              dica_memoria: 'Worker = trabalhador em segundo plano que intercepta a rede.',
-              explicacao: 'O Service Worker atua como um proxy programável no navegador, viabilizando cache e funcionamento offline.',
+              enunciado: 'Qual arquivo informa ao celular o nome, o ícone e o modo de tela cheia (standalone) de um PWA?',
+              opcoes: ['manifest.json', 'styles.css', 'icon.svg', 'localStorage'],
+              resposta_correta: 'manifest.json',
+              dica_memoria: 'Manifest é o "crachá" que apresenta o app ao sistema operacional.',
+              explicacao: 'O manifest.json define nome, ícones, cores de tema e o modo de exibição standalone do Progressive Web App.',
               pontos_chave: []
-            },
+            }
+          ]
+        },
+        {
+          titulo: 'Módulo 2: Funcionando sem internet (Service Worker)',
+          aula: [
             {
-              id: 'web-2',
+              titulo: 'O porteiro que guarda cópias offline',
+              texto: 'Normalmente, se a internet cai, um site mostra o dinossauro do Chrome. O Service Worker é um script em segundo plano que guarda uma cópia dos arquivos do app no seu aparelho.',
+              exemplo: 'Quando você abre o Noctis Study no modo avião, o Service Worker intercepta o pedido e entrega a cópia salva no cache instantaneamente.',
+              dica: 'Service Worker = trabalhador em segundo plano que garante o modo offline.'
+            }
+          ],
+          questoes: [
+            {
+              id: 'web-m2-q1',
               tipo: 'lacuna',
-              enunciado: 'Para salvar dados simples em pares chave-valor no navegador de forma persistente, usamos a API ___.',
+              enunciado: 'O arquivo em segundo plano responsável por guardar os arquivos em cache e fazer o PWA abrir sem internet é o ___.',
               opcoes: [],
-              resposta_correta: 'localStorage',
-              dica_memoria: 'Local (fica no dispositivo) + Storage (armazenamento).',
-              explicacao: 'O localStorage persiste strings no navegador mesmo após fechar a aba ou reiniciar o dispositivo.',
+              resposta_correta: 'service worker',
+              dica_memoria: 'Worker = trabalhador que fica entre o app e a internet.',
+              explicacao: 'O Service Worker intercepta requisições de rede e serve os arquivos do cache local quando não há conexão.',
               pontos_chave: []
-            },
+            }
+          ]
+        },
+        {
+          titulo: 'Módulo 3: Salvando seu progresso no aparelho',
+          aula: [
             {
-              id: 'web-3',
+              titulo: 'Por que este app não precisa de login nem servidor?',
+              texto: 'Os navegadores modernos oferecem uma gaveta privada chamada localStorage. Tudo o que você faz aqui — XP, ofensiva, cursos e revisões — é salvo direto nessa gaveta do seu dispositivo.',
+              exemplo: 'É por isso que existe o botão de Backup (.json): como seus dados vivem só no seu aparelho, o backup permite levar seu progresso para outro celular ou PC.',
+              dica: 'localStorage = memória local permanente dentro do navegador.'
+            }
+          ],
+          questoes: [
+            {
+              id: 'web-m3-q1',
               tipo: 'feynman',
-              enunciado: 'Fase Chefão: Explique o que transforma um site comum em um Progressive Web App (PWA) instalável.',
+              enunciado: 'Fase Chefão: Explique em 2 ou 3 frases por que este PWA funciona instalado no celular sem precisar de servidor ou internet.',
               opcoes: [],
               resposta_correta: '',
-              dica_memoria: 'Três pilares: HTTPS, Manifest (identidade) e Service Worker (offline).',
-              explicacao: 'Um PWA combina um Web App Manifest (ícone, nome e modo standalone), um Service Worker para cache offline e entrega via HTTPS, permitindo instalação com experiência semelhante a um app nativo.',
+              dica_memoria: 'Lembre dos 3 ingredientes: crachá (manifest), porteiro offline (Service Worker) e gaveta local (localStorage).',
+              explicacao: 'O manifest.json permite instalar o site como app nativo, o Service Worker guarda os arquivos em cache para abrir sem internet, e o localStorage salva todo o progresso direto no dispositivo sem depender de servidor.',
               pontos_chave: [
-                'Arquivo manifest.json (nome, ícone, modo standalone)',
-                'Service Worker para cache e uso offline',
-                'Servido em contexto seguro (HTTPS ou localhost)'
+                'manifest.json define nome, ícone e modo standalone',
+                'Service Worker faz cache para rodar offline',
+                'localStorage salva os dados localmente no aparelho'
               ]
             }
           ]
@@ -215,7 +288,7 @@
     }
   ];
 
-  // Utilitários de data local (evita bugs de fuso horário UTC)
+  // Utilitários de data local
   function getTodayKey(offsetDays = 0) {
     const d = new Date();
     d.setHours(12, 0, 0, 0);
@@ -226,7 +299,7 @@
     return `${y}-${m}-${day}`;
   }
 
- function escapeHtml(str) {
+  function escapeHtml(str) {
     return String(str ?? '')
       .replace(/&/g, '&' + 'amp;')
       .replace(/</g, '&' + 'lt;')
@@ -253,7 +326,7 @@
     return `${courseId}::mod-${modIndex}`;
   }
 
-  // Sintetizador Web Audio sutil (funciona 100% offline, sem MP3 externos)
+  // Sintetizador Web Audio sutil (100% offline)
   let audioCtx = null;
   function playTone(type) {
     if (!state.settings.soundEnabled) return;
@@ -280,7 +353,9 @@
         osc.stop(start + duration + 0.02);
       };
 
-      if (type === 'correct') {
+      if (type === 'step') {
+        playNote(440, now, 0.09, 0.04, 'sine');
+      } else if (type === 'correct') {
         playNote(523.25, now, 0.16, 0.08, 'triangle');
         playNote(659.25, now + 0.08, 0.22, 0.09, 'triangle');
       } else if (type === 'wrong') {
@@ -291,9 +366,7 @@
         playNote(659.25, now + 0.1, 0.15, 0.08, 'triangle');
         playNote(783.99, now + 0.2, 0.28, 0.09, 'triangle');
       }
-    } catch (_) {
-      // Silencia erros de áudio caso o navegador bloqueie
-    }
+    } catch (_) {}
   }
 
   // Estado Padrão & Persistência
@@ -306,7 +379,7 @@
       lives: MAX_LIVES,
       studiedDates: [],
       completedModules: {},
-      srs: {}, // key -> { level, nextReview: 'YYYY-MM-DD', lastReviewed, reps }
+      srs: {},
       totalReviews: 0,
       settings: {
         soundEnabled: true,
@@ -339,7 +412,6 @@
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
   }
 
-  // Cálculo de Ofensiva e Nível
   function getCurrentStreak() {
     const set = new Set(state.studiedDates);
     let streak = 0;
@@ -365,7 +437,6 @@
 
   // Algoritmo de Repetição Espaçada
   function updateSRS(qKey, outcome) {
-    // outcome: 'good' | 'partial' | 'again'
     const existing = state.srs[qKey] || { level: 0, reps: 0 };
     let nextLevel = existing.level;
     let days = 1;
@@ -377,7 +448,6 @@
       nextLevel = Math.max(1, existing.level);
       days = nextLevel >= 2 ? 3 : 1;
     } else {
-      // Acertou: avança nível -> intervalos 1d, 3d, 7d, 14d, 30d
       nextLevel = Math.min(5, existing.level + 1);
       const idx = Math.max(0, Math.min(SRS_INTERVALS.length - 1, nextLevel - 1));
       days = SRS_INTERVALS[idx];
@@ -399,6 +469,7 @@
       (course.modulos || []).forEach((mod, modIndex) => {
         (mod.questoes || []).forEach((q) => {
           list.push({
+            kind: 'question',
             courseId: course.id,
             courseTitle: course.titulo,
             courseCategory: course.categoria || 'Geral',
@@ -421,10 +492,8 @@
     });
   }
 
-  // Referências DOM
   const $ = (id) => document.getElementById(id);
 
-  // Navegação
   function switchView(viewName) {
     document.querySelectorAll('.view').forEach((v) => v.classList.remove('active'));
     const target = $(`view-${viewName}`);
@@ -442,7 +511,6 @@
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
-  // Renderização HUD Superior
   function renderHud() {
     $('hudStreak').textContent = getCurrentStreak();
     $('hudXp').textContent = state.xp;
@@ -450,11 +518,10 @@
     $('hudLives').textContent = state.settings.livesEnabled ? state.lives : '∞';
   }
 
-  // Renderização Tela 1: Início / Trilha
+  // ==================== TELA 1: INÍCIO (TRILHA) ====================
   function renderHome() {
     renderHud();
 
-    // Revisão do Dia
     const due = getDueQuestions();
     $('dueCountBadge').textContent = due.length;
     $('dueSummaryText').textContent = due.length
@@ -462,7 +529,6 @@
       : 'Tudo em dia! Complete lições para agendar novas revisões.';
     $('btnDailyReview').disabled = due.length === 0;
 
-    // Seletor de Cursos
     const selector = $('courseSelector');
     selector.innerHTML = '';
 
@@ -503,6 +569,8 @@
     (activeCourse.modulos || []).forEach((mod, idx) => {
       const mKey = moduleKey(activeCourse.id, idx);
       const completed = Boolean(state.completedModules[mKey]);
+      const lessonCount = Array.isArray(mod.aula) ? mod.aula.length : 0;
+      const questionCount = (mod.questoes || []).length;
       const hasBoss = (mod.questoes || []).some((q) => q.tipo === 'feynman');
 
       const wrap = document.createElement('div');
@@ -521,8 +589,9 @@
         <div class="trail-info">
           <strong>${escapeHtml(mod.titulo || `Módulo ${idx + 1}`)}</strong>
           <div class="trail-meta">
-            <span>${(mod.questoes || []).length} desafios</span>
-            ${hasBoss ? '<span class="boss-tag">★ Fase Chefão Feynman</span>' : ''}
+            ${lessonCount ? `<span>📖 ${lessonCount} ${lessonCount === 1 ? 'lição' : 'lições'}</span>` : ''}
+            <span>🎯 ${questionCount} ${questionCount === 1 ? 'desafio' : 'desafios'}</span>
+            ${hasBoss ? '<span class="boss-tag">★ Feynman</span>' : ''}
             ${completed ? '<span>• Concluído</span>' : ''}
           </div>
         </div>
@@ -533,7 +602,7 @@
     });
   }
 
-  // ==================== MOTOR DE ESTUDO ====================
+  // ==================== MOTOR DE ESTUDO (AULA + PRÁTICA) ====================
   let session = null;
 
   function startSession(items, config) {
@@ -543,22 +612,24 @@
       saveState();
     }
 
+    const questionCount = items.filter((it) => it.kind === 'question').length;
+
     session = {
-      mode: config.mode, // 'module' | 'review' | 'mixed'
+      mode: config.mode,
       title: config.title,
       courseId: config.courseId || null,
       moduleIndex: config.moduleIndex ?? null,
       showCourseBadge: Boolean(config.showCourseBadge),
       queue: items.map((it) => ({ ...it, isRetry: false })),
-      initialCount: items.length,
-      masteredCount: 0,
+      totalSteps: items.length,
+      completedSteps: 0,
+      initialQuestionCount: questionCount,
       attempts: 0,
       firstTryCorrect: 0,
       xpEarned: 0,
       currentSelection: null,
       lastAnsweredItem: null,
-      lastWasCorrect: false,
-      feynmanChecked: false
+      lastWasCorrect: false
     };
 
     $('lessonSummary').classList.add('hidden');
@@ -566,18 +637,39 @@
     $('studyActions').classList.remove('hidden');
     $('feedbackDrawer').classList.add('hidden');
     switchView('study');
-    renderCurrentQuestion();
+    renderCurrentItem();
   }
 
   function startModuleSession(course, modIndex) {
     const mod = course.modulos[modIndex];
-    const items = (mod.questoes || []).map((q) => ({
-      courseId: course.id,
-      courseTitle: course.titulo,
-      moduleIndex: modIndex,
-      qKey: questionKey(course.id, q.id),
-      question: q
-    }));
+    const items = [];
+
+    // 1) Primeiro os cards de aula (ensino do zero)
+    const lessons = Array.isArray(mod.aula) ? mod.aula : [];
+    lessons.forEach((lesson, idx) => {
+      items.push({
+        kind: 'lesson',
+        courseId: course.id,
+        courseTitle: course.titulo,
+        moduleIndex: modIndex,
+        lessonIndex: idx,
+        totalLessons: lessons.length,
+        lesson
+      });
+    });
+
+    // 2) Depois a pergunta prática do módulo
+    (mod.questoes || []).forEach((q) => {
+      items.push({
+        kind: 'question',
+        courseId: course.id,
+        courseTitle: course.titulo,
+        moduleIndex: modIndex,
+        qKey: questionKey(course.id, q.id),
+        question: q
+      });
+    });
+
     startSession(items, {
       mode: 'module',
       title: mod.titulo || `Módulo ${modIndex + 1}`,
@@ -613,26 +705,22 @@
 
   function getTypeLabel(tipo) {
     const map = {
-      multipla_escolha: 'Múltipla Escolha',
-      lacuna: 'Complete a Lacuna',
-      resposta_curta: 'Resposta Curta',
+      multipla_escolha: '🎯 Prática • Múltipla Escolha',
+      lacuna: '🎯 Prática • Complete a Lacuna',
+      resposta_curta: '🎯 Prática • Resposta Curta',
       feynman: '★ Fase Chefão • Método Feynman'
     };
     return map[tipo] || 'Desafio';
   }
 
-  function renderCurrentQuestion() {
+  function renderCurrentItem() {
     if (!session || !session.queue.length) {
       finishSession();
       return;
     }
 
     const item = session.queue[0];
-    const q = item.question;
-    session.currentSelection = null;
-    session.feynmanChecked = false;
-
-    const pct = Math.min(100, Math.round((session.masteredCount / session.initialCount) * 100));
+    const pct = Math.min(100, Math.round((session.completedSteps / session.totalSteps) * 100));
     $('studyProgressBar').style.width = `${pct}%`;
     $('studyLivesDisplay').textContent = state.settings.livesEnabled ? `♥ ${state.lives}` : '♥ ∞';
 
@@ -644,11 +732,68 @@
       courseBadge.classList.add('hidden');
     }
 
-    $('studyTypeBadge').textContent = getTypeLabel(q.tipo);
-    $('studyRetryBadge').classList.toggle('hidden', !item.isRetry);
-
     $('feedbackDrawer').classList.add('hidden');
     $('studyActions').classList.remove('hidden');
+
+    if (item.kind === 'lesson') {
+      renderLessonSlide(item);
+    } else {
+      renderQuestionSlide(item);
+    }
+  }
+
+  function renderLessonSlide(item) {
+    const l = item.lesson;
+    const typeBadge = $('studyTypeBadge');
+    typeBadge.textContent = `📖 Aprendendo (${item.lessonIndex + 1}/${item.totalLessons})`;
+    typeBadge.className = 'tag-pill tag-lesson';
+    $('studyRetryBadge').classList.add('hidden');
+
+    $('questionPrompt').textContent = l.titulo || 'Conceito do Módulo';
+
+    const dotsHtml = Array.from({ length: item.totalLessons }, (_, i) => {
+      const cls = i < item.lessonIndex ? 'done' : i === item.lessonIndex ? 'active' : '';
+      return `<span class="lesson-dot ${cls}"></span>`;
+    }).join('');
+
+    $('questionBody').innerHTML = `
+      <div class="lesson-content">
+        <p class="lesson-text">${escapeHtml(l.texto || '')}</p>
+        ${
+          l.exemplo
+            ? `<div class="lesson-box lesson-box-example">
+                <span class="lesson-box-label">✨ Na prática</span>
+                <p>${escapeHtml(l.exemplo)}</p>
+              </div>`
+            : ''
+        }
+        ${
+          l.dica
+            ? `<div class="lesson-box lesson-box-tip">
+                <span class="lesson-box-label">🧠 Para lembrar fácil</span>
+                <p>${escapeHtml(l.dica)}</p>
+              </div>`
+            : ''
+        }
+        ${item.totalLessons > 1 ? `<div class="lesson-step-dots">${dotsHtml}</div>` : ''}
+      </div>
+    `;
+
+    const isLastLesson = item.lessonIndex === item.totalLessons - 1;
+    const checkBtn = $('btnCheckAnswer');
+    checkBtn.disabled = false;
+    checkBtn.textContent = isLastLesson ? 'Ir para o Desafio →' : 'Entendi, próximo →';
+  }
+
+  function renderQuestionSlide(item) {
+    const q = item.question;
+    session.currentSelection = null;
+
+    const typeBadge = $('studyTypeBadge');
+    typeBadge.textContent = getTypeLabel(q.tipo);
+    typeBadge.className = 'tag-pill tag-type';
+    $('studyRetryBadge').classList.toggle('hidden', !item.isRetry);
+
     const checkBtn = $('btnCheckAnswer');
     checkBtn.disabled = true;
     checkBtn.textContent = q.tipo === 'feynman' ? 'Conferir Pontos-Chave' : 'Verificar';
@@ -699,7 +844,7 @@
       promptEl.textContent = q.enunciado;
       bodyEl.innerHTML = `
         <div class="feynman-banner">
-          Explique o conceito como se estivesse ensinando a alguém em 2 ou 3 frases simples.
+          Explique o conceito que você acabou de aprender em 2 ou 3 frases simples, como se estivesse ensinando a alguém.
         </div>
       `;
       const textarea = document.createElement('textarea');
@@ -718,7 +863,6 @@
       bodyEl.appendChild(reviewContainer);
       setTimeout(() => textarea.focus(), 60);
     } else {
-      // multipla_escolha
       promptEl.textContent = q.enunciado;
       const grid = document.createElement('div');
       grid.className = 'options-grid';
@@ -747,8 +891,17 @@
   function handleCheckAnswer() {
     if (!session || !session.queue.length) return;
     const item = session.queue[0];
-    const q = item.question;
 
+    // Se for um card de aula, apenas avança para o próximo passo
+    if (item.kind === 'lesson') {
+      playTone('step');
+      session.queue.shift();
+      session.completedSteps++;
+      renderCurrentItem();
+      return;
+    }
+
+    const q = item.question;
     if (q.tipo === 'feynman') {
       showFeynmanSelfAssessment(item);
       return;
@@ -779,8 +932,8 @@
     if (isCorrect) {
       playTone('correct');
       if (!item.isRetry) session.firstTryCorrect++;
-      session.masteredCount++;
-      addXp(15, item.courseId);
+      session.completedSteps++;
+      addXp(20, item.courseId);
       updateSRS(item.qKey, 'good');
       session.queue.shift();
     } else {
@@ -791,7 +944,6 @@
         $('studyLivesDisplay').textContent = `♥ ${state.lives}`;
       }
       updateSRS(item.qKey, 'again');
-      // Move a questão errada para o final da fila da lição atual
       const failed = session.queue.shift();
       session.queue.push({ ...failed, isRetry: true });
     }
@@ -808,7 +960,7 @@
     drawer.classList.add(isCorrect ? 'is-correct' : 'is-wrong');
 
     $('feedbackIcon').textContent = isCorrect ? '✓' : '✕';
-    $('feedbackTitle').textContent = isCorrect ? 'Excelente! +15 XP' : 'Quase lá — tente novamente depois';
+    $('feedbackTitle').textContent = isCorrect ? 'Excelente! +20 XP' : 'Quase lá — vamos tentar de novo';
 
     const correctEl = $('feedbackCorrectAnswer');
     if (!isCorrect && q.resposta_correta) {
@@ -828,7 +980,6 @@
       tipBox.classList.add('hidden');
     }
 
-    // Botão "Marcar como certa" apenas para respostas digitadas marcadas como incorretas
     const markBtn = $('btnMarkAsRight');
     markBtn.classList.toggle('hidden', !(allowOverride && !isCorrect));
   }
@@ -837,7 +988,6 @@
     if (!session || !session.lastAnsweredItem || session.lastWasCorrect) return;
     const item = session.lastAnsweredItem;
 
-    // Remove a cópia recém-colocada no final da fila
     for (let i = session.queue.length - 1; i >= 0; i--) {
       if (session.queue[i].qKey === item.qKey) {
         session.queue.splice(i, 1);
@@ -845,17 +995,16 @@
       }
     }
 
-    // Restaura vida se perdeu
     if (state.settings.livesEnabled && state.lives < MAX_LIVES) {
       state.lives++;
     }
 
     if (!item.isRetry) session.firstTryCorrect++;
-    session.masteredCount++;
+    session.completedSteps++;
     session.lastWasCorrect = true;
 
     playTone('correct');
-    addXp(15, item.courseId);
+    addXp(20, item.courseId);
     updateSRS(item.qKey, 'good');
     saveState();
 
@@ -864,7 +1013,7 @@
     drawer.classList.remove('is-wrong');
     drawer.classList.add('is-correct');
     $('feedbackIcon').textContent = '✓';
-    $('feedbackTitle').textContent = 'Marcada como certa! +15 XP';
+    $('feedbackTitle').textContent = 'Marcada como certa! +20 XP';
     $('btnMarkAsRight').classList.add('hidden');
   }
 
@@ -917,12 +1066,12 @@
     if (choice === 'good') {
       playTone('correct');
       if (!item.isRetry) session.firstTryCorrect++;
-      session.masteredCount++;
-      addXp(25, item.courseId);
+      session.completedSteps++;
+      addXp(30, item.courseId);
       updateSRS(item.qKey, 'good');
     } else if (choice === 'partial') {
       playTone('correct');
-      session.masteredCount++;
+      session.completedSteps++;
       addXp(15, item.courseId);
       updateSRS(item.qKey, 'partial');
     } else {
@@ -931,7 +1080,7 @@
       session.queue.push({ ...current, isRetry: true });
     }
 
-    renderCurrentQuestion();
+    renderCurrentItem();
   }
 
   function handleNextQuestion() {
@@ -939,7 +1088,7 @@
       $('noLivesModal').classList.remove('hidden');
       return;
     }
-    renderCurrentQuestion();
+    renderCurrentItem();
   }
 
   function addXp(amount, courseId) {
@@ -967,13 +1116,13 @@
     $('studyActions').classList.add('hidden');
     $('feedbackDrawer').classList.add('hidden');
 
-    const acc = session.initialCount
-      ? Math.round((session.firstTryCorrect / session.initialCount) * 100)
+    const acc = session.initialQuestionCount
+      ? Math.round((session.firstTryCorrect / session.initialQuestionCount) * 100)
       : 100;
     const streak = getCurrentStreak();
 
     $('summaryTitle').textContent = `${session.title} concluído!`;
-    $('summarySubtitle').textContent = 'Seu progresso e agendamentos de revisão foram salvos no dispositivo.';
+    $('summarySubtitle').textContent = 'Seu progresso e a próxima revisão espaçada foram salvos.';
     $('summaryXp').textContent = `+${session.xpEarned} XP`;
     $('summaryAccuracy').textContent = `${acc}%`;
     $('summaryStreak').textContent = `${streak} ${streak === 1 ? 'dia' : 'dias'}`;
@@ -997,6 +1146,9 @@
 
     const allowedTypes = ['multipla_escolha', 'lacuna', 'resposta_curta', 'feynman'];
     data.modulos.forEach((mod, mi) => {
+      if (mod.aula && !Array.isArray(mod.aula)) {
+        throw new Error(`O campo "aula" do módulo ${mi + 1} precisa ser uma lista.`);
+      }
       if (!Array.isArray(mod.questoes) || mod.questoes.length === 0) {
         throw new Error(`O módulo ${mi + 1} precisa conter ao menos 1 questão em "questoes".`);
       }
@@ -1055,6 +1207,16 @@
     }
   }
 
+  function restoreUpdatedSampleCourses() {
+    const sampleIds = new Set(SAMPLE_COURSES.map((c) => c.id));
+    const userCustomCourses = state.courses.filter((c) => !sampleIds.has(c.id));
+    state.courses = [...JSON.parse(JSON.stringify(SAMPLE_COURSES)), ...userCustomCourses];
+    state.selectedCourseId = SAMPLE_COURSES[0].id;
+    saveState();
+    renderCoursesManager();
+    showStatus('importMessage', 'Cursos de exemplo atualizados para o modo Aula + 1 Desafio por módulo!');
+  }
+
   function renderCoursesManager() {
     $('toggleSound').checked = state.settings.soundEnabled;
     $('toggleLives').checked = state.settings.livesEnabled;
@@ -1064,52 +1226,63 @@
 
     if (!state.courses.length) {
       list.innerHTML = '<p class="muted">Nenhum curso instalado no momento.</p>';
-      return;
+    } else {
+      state.courses.forEach((course) => {
+        const totalQ = (course.modulos || []).reduce((acc, m) => acc + (m.questoes || []).length, 0);
+        const totalL = (course.modulos || []).reduce((acc, m) => acc + (Array.isArray(m.aula) ? m.aula.length : 0), 0);
+        const row = document.createElement('div');
+        row.className = 'managed-item';
+        row.innerHTML = `
+          <div>
+            <strong>${escapeHtml(course.titulo)}</strong>
+            <p class="muted">${escapeHtml(course.categoria || 'Geral')} • ${(course.modulos || []).length} módulos • ${totalL} lições • ${totalQ} desafios</p>
+          </div>
+          <div class="managed-item-actions">
+            <button class="btn btn-secondary btn-sm" data-edit="${escapeHtml(course.id)}">Editar</button>
+            <button class="btn btn-danger btn-sm" data-delete="${escapeHtml(course.id)}">Excluir</button>
+          </div>
+        `;
+        list.appendChild(row);
+      });
+
+      list.querySelectorAll('[data-edit]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const course = state.courses.find((c) => c.id === btn.dataset.edit);
+          if (!course) return;
+          editingCourseId = course.id;
+          $('editorHeading').textContent = `Editando: ${course.titulo}`;
+          $('btnSaveCourse').textContent = 'Salvar Alterações';
+          $('btnCancelEdit').classList.remove('hidden');
+          $('courseJsonInput').value = JSON.stringify(course, null, 2);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+
+      list.querySelectorAll('[data-delete]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const course = state.courses.find((c) => c.id === btn.dataset.delete);
+          if (!course) return;
+          if (!confirm(`Excluir o curso "${course.titulo}"?`)) return;
+          state.courses = state.courses.filter((c) => c.id !== course.id);
+          if (state.selectedCourseId === course.id) {
+            state.selectedCourseId = state.courses[0]?.id || null;
+          }
+          saveState();
+          renderCoursesManager();
+        });
+      });
     }
 
-    state.courses.forEach((course) => {
-      const totalQ = (course.modulos || []).reduce((acc, m) => acc + (m.questoes || []).length, 0);
-      const row = document.createElement('div');
-      row.className = 'managed-item';
-      row.innerHTML = `
-        <div>
-          <strong>${escapeHtml(course.titulo)}</strong>
-          <p class="muted">${escapeHtml(course.categoria || 'Geral')} • ${(course.modulos || []).length} módulos • ${totalQ} questões</p>
-        </div>
-        <div class="managed-item-actions">
-          <button class="btn btn-secondary btn-sm" data-edit="${escapeHtml(course.id)}">Editar</button>
-          <button class="btn btn-danger btn-sm" data-delete="${escapeHtml(course.id)}">Excluir</button>
-        </div>
-      `;
-      list.appendChild(row);
-    });
-
-    list.querySelectorAll('[data-edit]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const course = state.courses.find((c) => c.id === btn.dataset.edit);
-        if (!course) return;
-        editingCourseId = course.id;
-        $('editorHeading').textContent = `Editando: ${course.titulo}`;
-        $('btnSaveCourse').textContent = 'Salvar Alterações';
-        $('btnCancelEdit').classList.remove('hidden');
-        $('courseJsonInput').value = JSON.stringify(course, null, 2);
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      });
-    });
-
-    list.querySelectorAll('[data-delete]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const course = state.courses.find((c) => c.id === btn.dataset.delete);
-        if (!course) return;
-        if (!confirm(`Excluir o curso "${course.titulo}"?`)) return;
-        state.courses = state.courses.filter((c) => c.id !== course.id);
-        if (state.selectedCourseId === course.id) {
-          state.selectedCourseId = state.courses[0]?.id || null;
-        }
-        saveState();
-        renderCoursesManager();
-      });
-    });
+    // Botão para atualizar os cursos de exemplo sem apagar cursos próprios ou XP
+    const restoreWrap = document.createElement('div');
+    restoreWrap.className = 'restore-samples-wrap';
+    restoreWrap.innerHTML = `
+      <button id="btnRestoreSamples" class="btn btn-ghost btn-sm">
+        ↻ Atualizar cursos de exemplo (modo Aula + 1 Desafio)
+      </button>
+    `;
+    list.appendChild(restoreWrap);
+    $('btnRestoreSamples').addEventListener('click', restoreUpdatedSampleCourses);
   }
 
   function exportBackup() {
@@ -1153,7 +1326,6 @@
     $('statTotalXp').textContent = state.xp;
     $('statReviews').textContent = state.totalReviews || 0;
 
-    // Calendário de 28 dias
     const cal = $('studyCalendar');
     cal.innerHTML = '';
     const studiedSet = new Set(state.studiedDates);
@@ -1168,13 +1340,9 @@
       cal.appendChild(cell);
     }
 
-    // XP por Matéria
     const xpList = $('xpBySubjectList');
     xpList.innerHTML = '';
-    const maxXp = Math.max(
-      50,
-      ...state.courses.map((c) => state.xpByCourse[c.id] || 0)
-    );
+    const maxXp = Math.max(50, ...state.courses.map((c) => state.xpByCourse[c.id] || 0));
 
     if (!state.courses.length) {
       xpList.innerHTML = '<p class="muted">Importe um curso para acompanhar o XP por matéria.</p>';
@@ -1229,12 +1397,11 @@
       switchView('home');
     });
 
-    // Modal Sem Vidas
     $('btnRefillLives').addEventListener('click', () => {
       state.lives = MAX_LIVES;
       saveState();
       $('noLivesModal').classList.add('hidden');
-      renderCurrentQuestion();
+      renderCurrentItem();
     });
     $('btnLeaveNoLives').addEventListener('click', () => {
       $('noLivesModal').classList.add('hidden');
@@ -1242,7 +1409,6 @@
       switchView('home');
     });
 
-    // Gerenciar Cursos & Modelo JSON
     $('btnSaveCourse').addEventListener('click', handleSaveCourse);
     $('btnCancelEdit').addEventListener('click', () => {
       editingCourseId = null;
@@ -1285,7 +1451,6 @@
       $('jsonModelModal').classList.add('hidden');
     });
 
-    // Configurações e Backup
     $('toggleSound').addEventListener('change', (e) => {
       state.settings.soundEnabled = e.target.checked;
       saveState();
@@ -1306,7 +1471,6 @@
     });
   }
 
-  // Registro do Service Worker para PWA
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
       navigator.serviceWorker.register('./service-worker.js').catch(() => {});
