@@ -1323,3 +1323,88 @@ body.study-mode .main-container {
     padding: 20px 18px;
   }
 }
+
+/* Cards de Aula (Ensino do Zero) */
+.tag-lesson {
+  background: rgba(52, 211, 153, 0.16);
+  border: 1px solid rgba(52, 211, 153, 0.35);
+  color: #a7f3d0;
+}
+
+.lesson-content {
+  display: grid;
+  gap: 14px;
+}
+
+.lesson-text {
+  margin: 0;
+  font-size: 1.04rem;
+  line-height: 1.7;
+  color: var(--text-primary);
+}
+
+.lesson-box {
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-glass);
+  background: rgba(15, 11, 31, 0.72);
+}
+
+.lesson-box-example {
+  border-color: rgba(167, 139, 250, 0.3);
+  background: linear-gradient(145deg, rgba(139, 92, 246, 0.16), rgba(15, 11, 31, 0.78));
+}
+
+.lesson-box-tip {
+  border-color: rgba(52, 211, 153, 0.28);
+  background: linear-gradient(145deg, rgba(16, 185, 129, 0.12), rgba(15, 11, 31, 0.78));
+}
+
+.lesson-box-label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 6px;
+  color: var(--lavender);
+}
+
+.lesson-box-tip .lesson-box-label {
+  color: #6ee7b7;
+}
+
+.lesson-box p {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.6;
+  color: var(--text-primary);
+}
+
+.lesson-step-dots {
+  display: flex;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.lesson-dot {
+  height: 6px;
+  flex: 1;
+  border-radius: 99px;
+  background: rgba(196, 181, 253, 0.16);
+}
+
+.lesson-dot.active {
+  background: linear-gradient(90deg, #8b5cf6, #c4b5fd);
+  box-shadow: 0 0 10px rgba(167, 139, 250, 0.65);
+}
+
+.lesson-dot.done {
+  background: rgba(52, 211, 153, 0.55);
+}
+
+.restore-samples-wrap {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(196, 181, 253, 0.12);
+}
